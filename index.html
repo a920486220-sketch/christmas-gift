@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a0b05">
+<link rel="icon" href="assets/0-lid.webp">
+<meta name="description" content="来圣诞树下拆一份祝福。六个场景，48 份惊喜，每拆三份，圣诞老人就会乘雪橇来挂礼盒。">
+<meta property="og:title" content="平安夜盲盒 · 送你一棵圣诞祝福树">
+<meta property="og:description" content="从壁炉旁到月球上，选个喜欢的场景，拆一份属于你的祝福。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://a920486220-sketch.github.io/christmas-gift/assets/room.webp">
+<title>平安夜盲盒 · 圣诞祝福树</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="0.3" y2="1">
+<stop stop-color="#a16222"/><stop offset=".37" stop-color="#fff5ae"/><stop offset=".6" stop-color="#d48f28"/><stop offset=".93" stop-color="#fff3af"/>
+</linearGradient>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 17.4V6l11-2.6v12.1M9 9.6 20 7"/><ellipse cx="5.8" cy="18.1" rx="3.2" ry="2.5" transform="rotate(-20 5.8 18.1)"/><ellipse cx="16.8" cy="16.2" rx="3.2" ry="2.5" transform="rotate(-20 16.8 16.2)"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7.8 8a4.3 4.3 0 0 1 8.6 0c0 3.9-4.4 3.2-4.4 6.5M12 19h.01" stroke-width="2.3"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><rect x="2" y="7.8" width="20" height="4.7" rx="1.1"/><path d="M4 12.7v8.8h16v-8.8M12 7.8v13.7m0-13.7C11.6 4 9.4 2 7.4 2.5c-3.2.9-2.2 5.3 1.9 5.3H12c.4-3.8 2.6-5.8 4.6-5.3 3.2.9 2.2 5.3-1.9 5.3"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 4 4 5-7 5 6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="sprig" viewBox="0 0 80 40">
+<g fill="url(#metal)"><path d="M4 19Q25 18 48 24Q27 17 4 19M18 17Q8 8 1 13Q7 13 18 17M21 17Q15 8 6 5Q16 4 21 17M27 18Q20 6 15 4Q24 5 27 18M34 19Q23 5 25 1Q32 5 34 19M40 20Q33 9 34 3Q40 7 40 20M24 20Q12 27 5 24Q14 20 24 20M28 21Q19 30 9 31Q16 25 28 21M34 22Q27 33 17 35Q24 27 34 22M41 23Q33 35 26 36Q30 30 41 23M48 23Q42 14 45 7Q48 14 48 23M48 25Q44 33 35 37Q39 30 48 25"/>
+<path d="m63 10 1.9 9 8.1 2-8.1 1.7L63 32l-2-9.3-8-1.7 8-2zM55 4l.8 3.1L59 8l-3.2.9L55 12l-.9-3.1L51 8l3.1-.9z"/></g></symbol>
+<symbol id="star" viewBox="0 0 100 100">
+<path fill="url(#metal)" stroke="#fff3ad" stroke-width="1" d="m50 4 11 34 36 1-29 21 11 35-29-21-29 21 11-35L3 39l36-1z"/>
+<path fill="#9e4d02" opacity=".78" d="M50 4v48l11-14zM97 39 50 52l18 8zM79 95 50 52v22zM21 95 50 52 32 60zM3 39l47 13-11-14z"/>
+</symbol>
+</defs>
+</svg>
+<main id="game">
+  <div id="wings"></div>
+  <div id="room" aria-hidden="true"><div id="starshine"></div><div id="fire"></div><canvas id="lights"></canvas></div>
+  <header>
+    <div class="script" lang="en"><i></i>Merry Christmas<i></i></div>
+    <div class="title"><svg><use href="#sprig"/></svg><h1>平安夜盲盒</h1><svg><use href="#sprig"/></svg></div>
+    <p id="hint" aria-live="polite">轻触礼盒，每拆 3 份重新洗牌</p>
+  </header>
+  <button class="circle" id="rules" aria-label="玩法说明"><svg><use href="#help"/></svg></button>
+  <button class="circle" id="sound" aria-label="开启声音" aria-pressed="false"><svg><use href="#music"/></svg></button>
+  <section id="tree" aria-label="选择一个礼盒"></section>
+  <canvas id="magic" aria-hidden="true"></canvas>
+  <footer>
+    <button class="pill" id="album"><svg><use href="#gift"/></svg>我的祝福 <span id="count">0/48</span></button>
+    <button class="pill dark" id="scenes"><svg><use href="#photo"/></svg>切换场景</button>
+  </footer>
+  <div role="status" id="status"></div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <section class="paper">
+    <button id="close" aria-label="关闭"><svg><use href="#x"/></svg></button>
+    <div class="emblem"><svg><use href="#star"/></svg></div>
+    <div class="script" lang="en">Merry Christmas</div>
+    <h2 id="heading" tabindex="-1"></h2>
+    <div id="content"></div>
+    <div class="actions">
+      <button class="pill" id="done">收下祝福</button>
+      <button id="share">分享游戏</button>
+    </div>
+    <div id="shareResult" role="status"></div>
+  </section>
+</dialog>
+<div id="openEffect" aria-hidden="true"></div>
+<audio id="song" loop preload="none" src="assets/snow.mp3"></audio>
+<audio id="chime" preload="auto" src="assets/unwrap.mp3"></audio>
+<script src="wishes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
