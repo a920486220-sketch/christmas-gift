@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>给朋友们的跨年邀请 · 奶蛙版</title>
-<link rel="preconnect" href="https://miaoda.feishu.cn">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap">
+<link rel="preload" as="image" href="./assets/naiwa_heart.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/hero_left.webp" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/hero_right.webp" fetchpriority="high">
+<link rel="icon" href="./assets/nw_face.webp" type="image/webp">
 <style>
 :root{
   --rose:#ff5c93; --rose-l:#ff9dc0;
   --gold:#ffd9a8; --gold-d:#f2b872;
   --ink:#fff4f8; --muted:rgba(255,226,236,.74);
-  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#0b0414;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
@@ -180,15 +182,16 @@ canvas#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
 @keyframes dmMove{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 100%))}}
 
 /* 首屏分层入场 */
+#s1.on{animation:none}
 @keyframes riseIn{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes heroIn{from{opacity:0;transform:scale(.82) translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-#s1.on .orn{animation:riseIn .9s .05s backwards cubic-bezier(.2,.8,.2,1)}
-#s1.on .heartwrap{animation:heroIn 1.05s .12s backwards cubic-bezier(.2,.85,.2,1)}
-#s1.on .q1{animation:riseIn .95s .26s backwards cubic-bezier(.2,.8,.2,1),sheen 7s 1.3s linear infinite}
-#s1.on .sub{animation:riseIn .85s .42s backwards cubic-bezier(.2,.8,.2,1)}
-#s1.on .count{animation:riseIn .85s .54s backwards cubic-bezier(.2,.8,.2,1)}
-#s1.on #yes{animation:riseIn .85s .66s backwards cubic-bezier(.2,.8,.2,1),breathe 2.6s 1.7s ease-in-out infinite}
-#s1.on #no{animation:riseIn .85s .76s backwards cubic-bezier(.2,.8,.2,1)}
+#s1.on .orn{animation:riseIn .45s backwards cubic-bezier(.2,.8,.2,1)}
+#s1.on .heartwrap{animation:heroIn .55s backwards cubic-bezier(.2,.85,.2,1)}
+#s1.on .q1{animation:riseIn .5s .05s backwards cubic-bezier(.2,.8,.2,1),sheen 7s 1.3s linear infinite}
+#s1.on .sub{animation:riseIn .45s .1s backwards cubic-bezier(.2,.8,.2,1)}
+#s1.on .count{animation:riseIn .45s .15s backwards cubic-bezier(.2,.8,.2,1)}
+#s1.on #yes{animation:riseIn .45s .2s backwards cubic-bezier(.2,.8,.2,1),breathe 2.6s 1.7s ease-in-out infinite}
+#s1.on #no{animation:riseIn .45s .25s backwards cubic-bezier(.2,.8,.2,1)}
 .btn:focus-visible,.no:focus-visible,.ghost:focus-visible,.hb:focus-visible,.nw-pendant:focus-visible{outline:2px solid rgba(255,225,180,.9);outline-offset:4px}
 
 /* ===== 小屏微调 ===== */
@@ -230,9 +233,9 @@ canvas#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
   <section class="scene on" id="s1">
     <div class="orn">2026 → 2027</div>
     <div class="heartwrap">
-      <img class="hero-flank l" src="./assets/hero_left.png" alt="奶家族谱左队">
-      <img class="hero-flank r" src="./assets/hero_right.png" alt="奶家族谱右队">
-      <div class="bigheart"><img src="./assets/naiwa_heart.png" alt="奶蛙捧爱心"></div>
+      <img class="hero-flank l" src="./assets/hero_left.webp" width="320" height="354" fetchpriority="high" alt="奶家族谱左队">
+      <img class="hero-flank r" src="./assets/hero_right.webp" width="320" height="354" fetchpriority="high" alt="奶家族谱右队">
+      <div class="bigheart"><img src="./assets/naiwa_heart.webp" width="432" height="463" fetchpriority="high" alt="奶蛙捧爱心"></div>
     </div>
     <h1 class="q1 grad">朋友们，<br>一起跨年吗？</h1>
     <p class="sub">今年最后十秒，咱们一起倒数</p>
@@ -240,7 +243,7 @@ canvas#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
     <button class="btn" id="yes" type="button">算我一个</button>
     <button class="no" id="no" type="button">再想想</button>
     <div class="nw-tease" id="nwTease">
-      <img src="./assets/nw_full.png" alt="奶蛙">
+      <img src="./assets/nw_full.webp" alt="奶蛙">
       <span class="tx" id="nwTeaseTx">再想就过分了嗷！</span>
     </div>
   </section>
@@ -266,7 +269,7 @@ canvas#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
   <!-- ===== 第一次「再想想」的委屈奶蛙 ===== -->
   <div id="sadNw" role="dialog" aria-label="委屈蹲着的奶蛙">
     <div class="sad-in">
-      <img src="./assets/sad_nw.png" alt="蹲着抱膝委屈的奶蛙">
+      <img src="./assets/sad_nw.webp" fetchpriority="low" alt="蹲着抱膝委屈的奶蛙">
       <div class="sad-tx">再想想……给你留个位置呀！</div>
     </div>
   </div>
@@ -289,11 +292,11 @@ canvas#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
   <!-- ===== 奶蛙抽象挂件 ===== -->
   <div id="nwChaos"></div>
   <button class="nw-pendant" id="nwPendant" type="button" title="点一下奶蛙">
-    <span class="nw-avatar"><img src="./assets/nw_full.png" alt="奶蛙"></span>
+    <span class="nw-avatar"><img src="./assets/nw_full.webp" alt="奶蛙"></span>
     <span class="nw-tag" id="nwTag">抽象奶蛙 · 点我</span>
   </button>
   <div class="nw-bubble" id="nwBubble">
-    <span class="nw-face"><img src="./assets/nw_face.png" alt="奶蛙脸"></span>
+    <span class="nw-face"><img src="./assets/nw_face.webp" alt="奶蛙脸"></span>
     <span id="nwBubbleTx">蛙趣～</span>
   </div>
   <div class="nw-toast" id="nwToast"></div>
@@ -307,16 +310,19 @@ canvas#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
   var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
 
   /* 奶蛙彩蛋资源与状态 */
-  var NW_SRC='./assets/nw_full.png';
-  var nwImg=new Image(); nwImg.src=NW_SRC;
+  var nwImg=document.querySelector('.nw-avatar img');
+  var NW_SRC=nwImg.src;
   /* 奶家族谱随机形象图集（14 只，已排除豆奶）：每帧 [x,y,w,h] */
   var nwAtlas=new Image();
-  nwAtlas.src='./assets/nw_atlas.png';
   var NW_FR=[[32,10,176,219],[267,9,186,221],[510,8,179,224],[751,13,178,213],[34,248,172,224],[302,248,116,224],[511,248,178,224],[749,248,182,224],[25,488,190,224],[301,488,118,224],[509,488,181,224],[730,500,220,200],[45,737,150,205],[248,736,224,208]];
   var nwMode=false, nwPicked=false, nwFl=[], curScene='s1';
   /* 奶家族谱捧爱心全员图集（14 只，已排除豆奶）：页面背景随机漂浮用 */
   var nwHAtlas=new Image();
-  nwHAtlas.src='./assets/hearts_atlas.png';
+  // 首屏主图就绪后再加载漂浮背景，避免弱网下争抢带宽。
+  function loadHeartAtlas(){
+    nwHAtlas.src='./assets/hearts_atlas.webp';
+  }
+  window.addEventListener('load',loadHeartAtlas,{once:true});
   var NW_HF=[[51,6,138,228],[260,6,199,228],[509,6,181,228],[744,6,192,228],[25,246,189,228],[289,246,141,228],[506,246,188,228],[744,246,192,228],[19,486,201,228],[278,486,163,228],[486,516,228,168],[726,494,228,211],[43,726,154,228],[256,726,208,228]];
   var hfFl=[];
 
@@ -1024,6 +1030,7 @@ var FACE_PTS="429,8,0;444,7,1;451,8,2;459,7,2;473,11,2;480,5,0;490,11,2;506,2,1;
   }
   function setNwMode(on, silent){
     nwMode=!!on;
+    if(nwMode && !nwAtlas.src) nwAtlas.src='./assets/nw_atlas.webp';
     phone.classList.toggle('nw-on', nwMode);
     var btn=document.getElementById('nwToggle');
     btn.classList.toggle('nw-on', nwMode);
